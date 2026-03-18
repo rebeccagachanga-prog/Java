@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Learning Playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>JavaScript Learning Playground</h1>
+
+<p>Click buttons to run JavaScript examples.</p>
+
+<button onclick="showMessage()">1. Hello World</button>
+<button onclick="doMath()">2. Math Example</button>
+<button onclick="checkAge()">3. If Statement</button>
+<button onclick="loopExample()">4. Loop Example</button>
+<button onclick="arrayExample()">5. Array Example</button>
+<button id="btn">Click Me</button>
+<script>
+    document.getElementById("btn").addEventListener("click",function(){
+        alert("click button");
+    })
+
+</script>
+
+<br><br>
+<form onsubmit="return validateForm()">
+    Name: <input type="text" id="name"><br>
+    Email: <input type="text" id="email"><br>
+    <button type="submit">Submit</button>
+</form>
+
+<input id="ageInput" type="number" placeholder="Enter your age">
+
+<div id="output">Output will appear here...</div>
+
+<script src="script.js"></script>
+<!-- Crude operation -->
+ <input type="text" id="name" placeholder="Name">
+<input type="text" id="email" placeholder="Email">
+
+<button onclick="addUser()">Add User</button>
+<button onclick="getUsers()">Show Users</button>
+
+<div id="display"></div>
+
+<script>
+function addUser() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let user = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value
+    };
+
+    users.push(user);
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+function getUsers() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let output = "";
+
+    users.forEach((user, index) => {
+        output += `
+            <p>
+                ${user.name} - ${user.email}
+                <button onclick="deleteUser(${index})">Delete</button>
+                <button onclick="updateUser(${index})">Edit</button>
+            </p>
+        `;
+    });
+
+    document.getElementById("display").innerHTML = output;
+}
+
+function deleteUser(index) {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    users.splice(index, 1);
+    localStorage.setItem("users", JSON.stringify(users));
+    getUsers();
+}
+
+function updateUser(index) {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let newName = prompt("New name:", users[index].name);
+    let newEmail = prompt("New email:", users[index].email);
+
+    users[index] = { name: newName, email: newEmail };
+
+    localStorage.setItem("users", JSON.stringify(users));
+    getUsers();
+}
+</script>
+</body>
+</html>
